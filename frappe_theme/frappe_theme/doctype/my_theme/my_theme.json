@@ -23,6 +23,17 @@
   "login_box_background_color",
   "enable_usr_pass_login",
   "disable_usr_pass_login",
+  "login_split_screen_section",
+  "login_left_logo",
+  "login_left_panel_bg_color",
+  "login_left_panel_bg_image",
+  "login_portal_subtitle",
+  "column_break_login_split",
+  "login_right_logo",
+  "login_feature_1",
+  "login_feature_2",
+  "login_feature_3",
+  "login_feature_4",
   "navbar_tab",
   "navbar_section",
   "navbar_color",
@@ -534,6 +545,60 @@
    "label": "disable_usr_pass_login"
   },
   {
+   "fieldname": "login_split_screen_section",
+   "fieldtype": "Section Break",
+   "label": "Split-Screen Login Page"
+  },
+  {
+   "fieldname": "login_left_logo",
+   "fieldtype": "Attach Image",
+   "label": "Left Panel Logo"
+  },
+  {
+   "fieldname": "login_left_panel_bg_color",
+   "fieldtype": "Color",
+   "label": "Left Panel Background Color"
+  },
+  {
+   "fieldname": "login_left_panel_bg_image",
+   "fieldtype": "Attach Image",
+   "label": "Left Panel Background Image"
+  },
+  {
+   "fieldname": "login_portal_subtitle",
+   "fieldtype": "Small Text",
+   "label": "Portal Subtitle / Tagline"
+  },
+  {
+   "fieldname": "column_break_login_split",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "login_right_logo",
+   "fieldtype": "Attach Image",
+   "label": "Right Panel Logo"
+  },
+  {
+   "fieldname": "login_feature_1",
+   "fieldtype": "Data",
+   "label": "Feature Bullet 1"
+  },
+  {
+   "fieldname": "login_feature_2",
+   "fieldtype": "Data",
+   "label": "Feature Bullet 2"
+  },
+  {
+   "fieldname": "login_feature_3",
+   "fieldtype": "Data",
+   "label": "Feature Bullet 3"
+  },
+  {
+   "fieldname": "login_feature_4",
+   "fieldtype": "Data",
+   "label": "Feature Bullet 4"
+  },
+  {
    "fieldname": "section_break_cxrk",
    "fieldtype": "Section Break",
    "label": "Security"
@@ -691,7 +756,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-01-21 16:54:16.845937",
+ "modified": "2026-02-24 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Frappe Theme",
  "name": "My Theme",

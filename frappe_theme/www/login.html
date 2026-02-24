@@ -1,0 +1,155 @@
+{% set no_cache = 1 %}
+{% set no_header = 1 %}
+{% set no_sidebar = 1 %}
+{% set no_footer = 1 %}
+{% set title = "Login" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{{ login_page_title or "Login" }}</title>
+	<meta name="robots" content="noindex,nofollow">
+	<link rel="stylesheet" href="/assets/frappe_theme/css/login.css">
+	{% if left_panel_bg_color %}
+	<style>
+		.svl-left-panel { background-color: {{ left_panel_bg_color }} !important; }
+	</style>
+	{% endif %}
+	{% if login_button_bg_color %}
+	<style>
+		.svl-btn-login { background: {{ login_button_bg_color }} !important; }
+		.svl-field-group input:focus { border-color: {{ login_button_bg_color }} !important; box-shadow: 0 0 0 3px {{ login_button_bg_color }}22 !important; }
+		.svl-features li { border-left-color: {{ login_button_bg_color }} !important; }
+		.svl-features li::before { color: {{ login_button_bg_color }} !important; }
+		.svl-forgot-link, .svl-back-link { color: {{ login_button_bg_color }} !important; }
+	</style>
+	{% endif %}
+</head>
+<body class="svl-login-body">
+
+<div class="svl-login-container">
+
+	{# ── LEFT PANEL ─────────────────────────────────────────────────────────── #}
+	<div class="svl-left-panel"
+		{% if left_panel_bg_image %}
+		style="background-image: url('{{ left_panel_bg_image }}');"
+		{% endif %}>
+		<div class="svl-left-overlay"></div>
+		<div class="svl-left-content">
+
+			{% if left_logo %}
+			<img src="{{ left_logo }}" class="svl-brand-logo" alt="Logo">
+			{% endif %}
+
+			<h1 class="svl-portal-name">{{ portal_name or "Portal" }}</h1>
+
+			{% if portal_subtitle %}
+			<p class="svl-tagline">{{ portal_subtitle }}</p>
+			{% endif %}
+
+			{% if features %}
+			<ul class="svl-features">
+				{% for feat in features %}
+				<li>{{ feat }}</li>
+				{% endfor %}
+			</ul>
+			{% endif %}
+
+		</div>
+	</div>
+
+	{# ── RIGHT PANEL ─────────────────────────────────────────────────────────── #}
+	<div class="svl-right-panel">
+		<div class="svl-form-container">
+
+			{% if right_logo %}
+			<img src="{{ right_logo }}" class="svl-right-logo" alt="Logo">
+			{% endif %}
+
+			{# ── LOGIN FORM ───────────────────────────────────────────────────── #}
+			<div id="svl-section-login">
+				<h2>Sign in to your account</h2>
+				<p class="svl-form-subtitle">Enter your credentials to continue</p>
+
+				<div id="svl-login-error" class="svl-message svl-error" style="display:none;"></div>
+
+				<form id="svl-login-form" autocomplete="on" novalidate>
+					<div class="svl-field-group">
+						<label for="svl-email">Email / Username</label>
+						<input type="text" id="svl-email" name="usr"
+							autocomplete="username" required
+							placeholder="you@example.com">
+					</div>
+
+					<div class="svl-field-group">
+						<label for="svl-password">Password</label>
+						<div class="svl-pwd-wrapper">
+							<input type="password" id="svl-password" name="pwd"
+								autocomplete="current-password" required
+								placeholder="••••••••">
+							<button type="button" class="svl-pwd-toggle" id="svl-pwd-toggle" aria-label="Toggle password visibility">
+								<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svl-eye-icon"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+							</button>
+						</div>
+					</div>
+
+					<div class="svl-forgot-row">
+						<a href="#" id="svl-forgot-link" class="svl-forgot-link">Forgot password?</a>
+					</div>
+
+					<button type="submit" class="svl-btn-login" id="svl-login-btn">
+						Sign In
+					</button>
+				</form>
+
+				{% if social_login_providers %}
+				<div class="svl-divider">or continue with</div>
+				<div class="svl-social-logins">
+					{% for provider in social_login_providers %}
+					<a href="{{ provider.auth_url }}" class="svl-social-btn">
+						{% if provider.icon %}
+						<img src="{{ provider.icon }}" height="18" width="18" alt="{{ provider.name }}">
+						{% endif %}
+						{{ provider.name }}
+					</a>
+					{% endfor %}
+				</div>
+				{% endif %}
+			</div>
+
+			{# ── FORGOT PASSWORD ──────────────────────────────────────────────── #}
+			<div id="svl-section-forgot" style="display:none;">
+				<a href="#" class="svl-back-link" id="svl-back-link">
+					<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+					Back to login
+				</a>
+				<h2 style="margin-top:16px;">Reset your password</h2>
+				<p class="svl-form-subtitle">Enter your email and we'll send a reset link.</p>
+
+				<div id="svl-forgot-msg" class="svl-message" style="display:none;"></div>
+
+				<form id="svl-forgot-form" novalidate>
+					<div class="svl-field-group">
+						<label for="svl-forgot-email">Email</label>
+						<input type="email" id="svl-forgot-email" name="email"
+							autocomplete="email" required
+							placeholder="you@example.com">
+					</div>
+					<button type="submit" class="svl-btn-login" id="svl-forgot-btn">
+						Send Reset Link
+					</button>
+				</form>
+			</div>
+
+		</div>
+	</div>
+
+</div>
+
+<script>
+	window._frappe_csrf_token = "{{ csrf_token }}";
+</script>
+<script src="/assets/frappe_theme/js/login_page.js"></script>
+</body>
+</html>

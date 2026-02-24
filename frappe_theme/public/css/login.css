@@ -1,0 +1,412 @@
+/* =============================================================================
+   SVA Custom Login Page  — Split-Screen Layout
+   Controlled via My Theme → Login Page tab
+   ============================================================================= */
+
+*, *::before, *::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body.svl-login-body {
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+	min-height: 100vh;
+	background: #f0f2f5;
+}
+
+/* ── WRAPPER ──────────────────────────────────────────────────────────────── */
+.svl-login-container {
+	display: flex;
+	min-height: 100vh;
+}
+
+/* ── LEFT PANEL ───────────────────────────────────────────────────────────── */
+.svl-left-panel {
+	flex: 0 0 58%;
+	position: relative;
+	background-color: #0b2265;          /* default; overridden by My Theme */
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.svl-left-overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		145deg,
+		rgba(11, 34, 101, 0.90) 0%,
+		rgba(11, 34, 101, 0.65) 100%
+	);
+}
+
+.svl-left-content {
+	position: relative;
+	z-index: 1;
+	padding: 56px 56px 56px 64px;
+	color: #fff;
+	max-width: 600px;
+	width: 100%;
+}
+
+/* brand logo on left panel */
+.svl-brand-logo {
+	height: 56px;
+	width: auto;
+	max-width: 200px;
+	object-fit: contain;
+	margin-bottom: 44px;
+	display: block;
+}
+
+.svl-portal-name {
+	font-size: 2.6rem;
+	font-weight: 700;
+	line-height: 1.2;
+	margin-bottom: 14px;
+	color: #fff;
+	letter-spacing: -0.5px;
+}
+
+.svl-tagline {
+	font-size: 1.05rem;
+	color: rgba(255, 255, 255, 0.72);
+	margin-bottom: 44px;
+	line-height: 1.65;
+	max-width: 420px;
+}
+
+/* feature bullets */
+.svl-features {
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.svl-features li {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	font-size: 0.94rem;
+	color: rgba(255, 255, 255, 0.88);
+	background: rgba(255, 255, 255, 0.07);
+	padding: 14px 20px;
+	border-radius: 10px;
+	border-left: 3px solid #d04a02;    /* accent; overridden by My Theme colour */
+	backdrop-filter: blur(4px);
+}
+
+.svl-features li::before {
+	content: '✓';
+	color: #d04a02;                    /* accent colour */
+	font-weight: 700;
+	font-size: 0.9rem;
+	flex-shrink: 0;
+	width: 18px;
+	text-align: center;
+}
+
+/* ── RIGHT PANEL ──────────────────────────────────────────────────────────── */
+.svl-right-panel {
+	flex: 0 0 42%;
+	background: #fafafa;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 48px 40px;
+	overflow-y: auto;
+}
+
+.svl-form-container {
+	width: 100%;
+	max-width: 400px;
+}
+
+/* logo on right panel */
+.svl-right-logo {
+	height: 44px;
+	width: auto;
+	max-width: 180px;
+	object-fit: contain;
+	margin-bottom: 40px;
+	display: block;
+}
+
+/* headings */
+.svl-form-container h2 {
+	font-size: 1.55rem;
+	font-weight: 700;
+	color: #1a1a2e;
+	margin-bottom: 6px;
+	letter-spacing: -0.3px;
+}
+
+.svl-form-subtitle {
+	font-size: 0.875rem;
+	color: #888;
+	margin-bottom: 30px;
+}
+
+/* ── FORM FIELDS ──────────────────────────────────────────────────────────── */
+.svl-field-group {
+	margin-bottom: 18px;
+}
+
+.svl-field-group label {
+	display: block;
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: #444;
+	margin-bottom: 6px;
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+}
+
+.svl-field-group input {
+	width: 100%;
+	height: 50px;
+	padding: 0 48px 0 14px;
+	border: 1.5px solid #e0e0e0;
+	border-radius: 8px;
+	font-size: 0.95rem;
+	color: #1a1a1a;
+	background: #fff;
+	transition: border-color 0.2s, box-shadow 0.2s;
+	outline: none;
+	-webkit-appearance: none;
+}
+
+.svl-field-group input:focus {
+	border-color: #d04a02;
+	box-shadow: 0 0 0 3px rgba(208, 74, 2, 0.12);
+}
+
+.svl-field-group input::placeholder {
+	color: #bbb;
+}
+
+/* password toggle */
+.svl-pwd-wrapper {
+	position: relative;
+}
+
+.svl-pwd-wrapper input {
+	padding-right: 48px;
+}
+
+.svl-pwd-toggle {
+	position: absolute;
+	right: 0;
+	top: 0;
+	height: 100%;
+	width: 48px;
+	cursor: pointer;
+	color: #aaa;
+	background: none;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	transition: color 0.15s;
+}
+
+.svl-pwd-toggle:hover {
+	color: #555;
+}
+
+/* forgot link row */
+.svl-forgot-row {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: -8px;
+	margin-bottom: 22px;
+}
+
+.svl-forgot-link {
+	font-size: 0.84rem;
+	color: #d04a02;
+	text-decoration: none;
+	font-weight: 500;
+	transition: opacity 0.15s;
+}
+
+.svl-forgot-link:hover {
+	opacity: 0.75;
+	text-decoration: underline;
+}
+
+/* ── SUBMIT BUTTON ────────────────────────────────────────────────────────── */
+.svl-btn-login {
+	width: 100%;
+	height: 50px;
+	background: #d04a02;
+	color: #fff;
+	border: none;
+	border-radius: 8px;
+	font-size: 1rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background 0.2s, transform 0.1s;
+	letter-spacing: 0.3px;
+}
+
+.svl-btn-login:hover:not(:disabled) {
+	background: #b33d00;
+}
+
+.svl-btn-login:active:not(:disabled) {
+	transform: scale(0.98);
+}
+
+.svl-btn-login:disabled {
+	background: #e8a88a;
+	cursor: not-allowed;
+}
+
+/* ── MESSAGES ─────────────────────────────────────────────────────────────── */
+.svl-message {
+	border-radius: 8px;
+	padding: 11px 14px;
+	font-size: 0.875rem;
+	margin-bottom: 18px;
+	line-height: 1.5;
+}
+
+.svl-error {
+	background: #fff3f0;
+	border: 1px solid #ffc5b3;
+	color: #c0392b;
+}
+
+.svl-success {
+	background: #f0fff4;
+	border: 1px solid #a0e8b4;
+	color: #1e7e34;
+}
+
+/* ── SOCIAL LOGIN ─────────────────────────────────────────────────────────── */
+.svl-divider {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 24px 0 18px;
+	color: #bbb;
+	font-size: 0.78rem;
+	text-transform: uppercase;
+	letter-spacing: 0.6px;
+}
+
+.svl-divider::before,
+.svl-divider::after {
+	content: '';
+	flex: 1;
+	height: 1px;
+	background: #e8e8e8;
+}
+
+.svl-social-logins {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.svl-social-btn {
+	width: 100%;
+	height: 46px;
+	background: #fff;
+	border: 1.5px solid #ddd;
+	border-radius: 8px;
+	font-size: 0.9rem;
+	font-weight: 500;
+	color: #333;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	text-decoration: none;
+	transition: background 0.15s, border-color 0.15s;
+}
+
+.svl-social-btn:hover {
+	background: #f5f5f5;
+	border-color: #bbb;
+	color: #111;
+}
+
+.svl-social-btn img {
+	flex-shrink: 0;
+}
+
+/* ── BACK LINK ────────────────────────────────────────────────────────────── */
+.svl-back-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: #d04a02;
+	text-decoration: none;
+	font-size: 0.875rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: opacity 0.15s;
+}
+
+.svl-back-link:hover {
+	opacity: 0.75;
+	text-decoration: underline;
+}
+
+/* ── LOADING SPINNER on button ────────────────────────────────────────────── */
+@keyframes svl-spin {
+	to { transform: rotate(360deg); }
+}
+
+.svl-btn-login.svl-loading::after {
+	content: '';
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	border: 2px solid rgba(255,255,255,0.4);
+	border-top-color: #fff;
+	border-radius: 50%;
+	animation: svl-spin 0.7s linear infinite;
+	vertical-align: middle;
+	margin-left: 10px;
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+	.svl-left-panel {
+		flex: 0 0 50%;
+	}
+	.svl-right-panel {
+		flex: 0 0 50%;
+		padding: 36px 28px;
+	}
+	.svl-left-content {
+		padding: 40px 36px;
+	}
+	.svl-portal-name {
+		font-size: 2rem;
+	}
+}
+
+@media (max-width: 640px) {
+	.svl-left-panel {
+		display: none;
+	}
+	.svl-right-panel {
+		flex: 1;
+		padding: 40px 24px;
+	}
+	.svl-form-container {
+		max-width: 100%;
+	}
+}
